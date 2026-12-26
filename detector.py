@@ -10,7 +10,7 @@ class MotionDetector:
     
     def getBoundingBoxes(self, frame, minArea):
         thresh = self.fgbg.apply(frame)
-        cv2.imshow('MOG2',thresh)
+        # cv2.imshow('MOG2',thresh)
         thresh = cv2.dilate(thresh, None, iterations=2)
         contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 

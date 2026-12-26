@@ -1,2 +1,5 @@
 __pycache__
 auto_output.mp4
+settings.json
+VisionModels/
+*.safetensors

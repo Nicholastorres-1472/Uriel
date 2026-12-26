@@ -1,0 +1,27 @@
+{
+    "DEBUG": false,
+    "CAMERA": false,
+    "CAMERA_SOURCE": 0,
+    "RECORDING": false,
+    "TIMESTOP": true,
+    "SHOWVIDEO": true,
+    "TIMEDURATION": 15,
+    "MINAREA": 1000,
+    // Labels are only shown when the classifier is more confident than this (percent)
+    "LABELCONFIDENCE": 40,
+    // The classifier must give the same answer this many times in a row before a label is shown, 1 shows it right away
+    "LABELCONFIRMATIONS": 2,
+    // true only draws objects that have a label, false also draws boxes with just their size
+    "ONLYIDENTIFIED": true,
+    // "clip" (ball, cat, drone, human, balloon) or "resnet50" (1000 ImageNet categories)
+    "CLASSIFIER": "clip",
+    // Put the testVideos in a folder called "TestVideos" in the same folder as this file
+    "testVideo": "FlyingBall.MOV",
+    // Put models in a folder called "VisionModels"
+    "VISIONMODEL": "",
+    "detectorSettings": {
+        "history": 100,
+        "varThreshhold": 32,
+        "shadow": false
+    }
+}
