@@ -1,4 +1,6 @@
 import atexit
+import os
+import sys
 import time
 import cv2
 import json
@@ -30,7 +32,10 @@ testVideo = settings["testVideo"]
     
 # Variable for test video 
 if CAMERA: source = settings["CAMERA_SOURCE"]
-else: source = f"./TestVideos/{testVideo}"  
+else:
+    source = f"./TestVideos/{testVideo}"
+    if not os.path.isfile(source):
+        sys.exit(f"Can't find the video {source}. Put it there, or change testVideo in settings.json")
 
 # Loads the classifier and the names it can give
 classify, categories = loadClassifier(CLASSIFIER)
@@ -81,8 +86,7 @@ imshowTime = 0
 
 # Error handling if camera fails to open
 if not cam.isOpened():
-    print("Camera could not open")
-    exit()
+    sys.exit("Camera could not open" if CAMERA else f"Could not open the video {source}")
 
 # Starts the classifier thread before the timer, so its warm up isn't counted
 classifierWorker = ClassifierWorker(classify)
