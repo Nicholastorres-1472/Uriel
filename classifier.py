@@ -1,4 +1,7 @@
+import ast
+import os
 import queue
+import sys
 import threading
 import time
 
@@ -9,10 +12,17 @@ import numpy as np
 # Each loader returns a function that classifies one crop (NHWC, RGB, 0 to 1) and the list of names.
 # The function gives the number of the best name and its confidence in percent
 
+# Stops with a clear message when a model hasn't been downloaded
+def checkModel(path):
+    if not os.path.isfile(path):
+        sys.exit(f"Can't find the model {path}. The README says where to download it")
+
+
 # CLIP compares the crop with the descriptions in clipLabels.npz, see makeClipLabels.py
 def loadClipClassifier():
-    from clipModel import ClipImage, loadClip
+    from clipModel import CLIPFOLDER, ClipImage, loadClip
 
+    checkModel(f"{CLIPFOLDER}/weights.npz")
     labels = np.load("clipLabels.npz", allow_pickle=False)
     names = [str(name) for name in labels["names"]]
     embeddings = mx.array(labels["embeddings"])
@@ -32,13 +42,17 @@ def loadClipClassifier():
 
 # ResNet50 knows the 1000 ImageNet categories in labels.txt
 def loadResnetClassifier():
+    checkModel("VisionModels/resnet50.safetensors")
     from mlxim.model import create_model
 
-    # Read lines, take the first synonym before any comma, and clean whitespace
+    # labels.txt is a dictionary of number: names, only the first name of each is used
     with open("labels.txt", "r") as f:
-        names = [line.split(',')[0].strip() for line in f.readlines() if line.strip()]
+        labels = ast.literal_eval(f.read())
+    names = [labels[i].split(',')[0] for i in range(len(labels))]
     model = create_model("resnet50", weights="VisionModels/resnet50.safetensors")
     model.eval()
+    # Loads the weights now, newer MLX versions can't do it later from the classifier thread
+    mx.eval(model.parameters())
 
     def classify(img):
         logits = model(mx.array(img))

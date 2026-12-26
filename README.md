@@ -14,7 +14,7 @@ When it finishes, Uriel prints how fast it ran and where the time went.
 
 ## Setup
 
-You need a Mac with Apple silicon and Python 3.12. The versions below are the ones Uriel is developed with.
+You need a Mac with Apple silicon and Python 3.12. The versions in `requirements.txt` are the ones Uriel is developed with.
 
 **1. Get the code and install the packages**
 
@@ -23,7 +23,7 @@ git clone https://github.com/Nicholastorres-1472/Uriel.git
 cd Uriel
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install opencv-python==4.9.0.80 numpy==1.26.2 mlx==0.24.2
+pip install -r requirements.txt
 ```
 
 **2. Download the CLIP model (605 MB)**
@@ -68,7 +68,7 @@ Uriel/
 
 ## Settings
 
-Edit `settings.json` to change these. It must be plain JSON, so don't copy the `//` comments from `settings.json.example` into it.
+Edit `settings.json` to change these. `settings.json.example` has every setting, so you can copy from it. JSON files can't have comments.
 
 | Setting | What it does |
 |---|---|
@@ -128,8 +128,10 @@ curl -fL -o VisionModels/resnet50.safetensors https://huggingface.co/mlx-vision/
 
 | Message | Fix |
 |---|---|
-| `Camera could not open` | Check that `testVideo` matches a file in `TestVideos`, or that the camera is connected and allowed. Videos show this message too |
-| `No such file or directory: 'VisionModels/...'` | Download the model, and run Uriel from the `Uriel` folder |
+| `Can't find the video` | Check that `testVideo` matches a file in `TestVideos` |
+| `Camera could not open` | Check that the camera is connected, and allowed in macOS privacy settings |
+| `Can't find the model` | Download the model to the path in the message |
+| `No such file or directory: 'settings.json'` | Run Uriel from the `Uriel` folder |
 | `JSONDecodeError` | `settings.json` has a comment, a missing comma or an extra comma |
 
 ## Files
@@ -142,4 +144,5 @@ curl -fL -o VisionModels/resnet50.safetensors https://huggingface.co/mlx-vision/
 | `trackers.py` | Tracks objects and decides which labels to show |
 | `classifier.py` | Loads CLIP or ResNet50 and runs it in the background |
 | `clipModel.py` | The CLIP model in MLX |
+| `requirements.txt` | The packages Uriel needs |
 | `makeClipLabels.py` | Makes `clipLabels.npz`, the descriptions CLIP compares with |
